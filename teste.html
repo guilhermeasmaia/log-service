@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste Logs</title>
+</head>
+<body>
+
+    <h1>Testar Serviço de Logs</h1>
+
+    <button onclick="enviarLog()">Enviar Log</button>
+
+    <script>
+        function enviarLog() {
+            fetch('http://127.0.0.1:8000/logs', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    acao: 'TESTE',
+                    detalhe: 'Teste sem Postman',
+                    usuarioId: 1
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log(data);
+                alert('Log enviado com sucesso!');
+            })
+            .catch(err => {
+                console.error(err);
+                alert('Erro ao enviar log');
+            });
+        }
+    </script>
+
+</body>
+</html>
